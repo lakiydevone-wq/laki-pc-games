@@ -89,6 +89,23 @@ footer{text-align:center;color:#777;padding:30px;border-top:1px solid #211c2b}
 
  <div class="admin-area">
   <button class="admin-btn" onclick="toggleAdmin()function toggleAdmin(){
+ const panel = document.getElementById("adminPanel");
+
+ if(panel.style.display === "block"){
+   panel.style.display = "none";
+   return;
+ }
+
+ const password = prompt("Admin password:");
+
+ if(password === "LakiGaming786"){
+   panel.style.display = "block";
+   renderAdminList();
+   alert("Admin login successful!");
+ } else if(password !== null){
+   alert("Incorrect password");
+ }
+}{
  const panel=document.getElementById("adminPanel");">🔐 Admin Login</button>
   <div id="adminPanel">
    <h3>Admin Game Manager</h3>
