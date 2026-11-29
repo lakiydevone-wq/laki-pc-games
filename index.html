@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,261 +6,176 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LAKI PC GAMES</title>
 <style>
+:root{--bg:#0b0b12;--panel:#151520;--purple:#9b4dff;--light:#c69aff;--text:#f4f2fa;--muted:#aaa}
 *{box-sizing:border-box}
-body{
- margin:0;background:#080810;color:white;
- font-family:Arial,sans-serif;
-}
-header{
- background:#10101c;padding:22px;
- text-align:center;border-bottom:2px solid #9b4dff;
-}
-header h1{margin:0;color:#b66cff;font-size:32px}
-header p{color:#aaa;margin:8px 0 0}
-.container{max-width:1150px;margin:auto;padding:20px}
-.search{
- width:100%;padding:14px;border-radius:10px;
- border:1px solid #7735b9;background:#141420;
- color:white;font-size:16px;margin-bottom:15px;
-}
-.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
-.filters button,.admin-btn{
- padding:10px 16px;border:1px solid #8b42d9;
- background:#191626;color:white;border-radius:8px;cursor:pointer;
-}
-.filters button:hover,.admin-btn:hover{background:#7628bd}
-#games{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
-.card{
- background:#13131f;border:1px solid #29263c;border-radius:12px;
- overflow:hidden;transition:.2s;
-}
-.card:hover{transform:translateY(-4px);border-color:#a14cff}
-.cover{
- height:150px;background:linear-gradient(135deg,#251342,#090912);
- display:flex;align-items:center;justify-content:center;
- color:#bc82ff;font-size:24px;font-weight:bold;
-}
-.card-body{padding:15px}
-.card h3{margin:0 0 10px;color:#c58cff}
-.card p{color:#bbb;min-height:50px;line-height:1.5;font-size:14px}
-.tag{font-size:12px;color:#d5a7ff;margin-bottom:10px}
-.download{
- display:block;text-align:center;padding:11px;
- background:#792fd1;color:white;text-decoration:none;border-radius:7px;
- margin-top:12px;
-}
-.download:hover{background:#984aff}
-.empty{text-align:center;color:#aaa;padding:30px;grid-column:1/-1}
-#adminPanel{
- display:none;background:#141420;padding:20px;border-radius:12px;
- border:1px solid #7032b0;margin:25px 0;
-}
-#adminPanel input,#adminPanel textarea,#adminPanel select{
- width:100%;padding:12px;margin:7px 0;border-radius:7px;
- border:1px solid #45345c;background:#090910;color:white;
-}
-#adminPanel button{
- padding:12px 18px;border:0;border-radius:7px;
- background:#883bd6;color:white;cursor:pointer;
-}
-footer{text-align:center;color:#777;padding:30px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{background:#11111b;border-bottom:1px solid #302342;position:sticky;top:0;z-index:5}
+.top{max-width:1200px;margin:auto;padding:16px 20px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{font-size:23px;font-weight:bold;color:#c28aff;white-space:nowrap}
+nav{display:flex;gap:8px}
+nav button,.pill,.admin-btn{border:0;color:#ddd;background:transparent;padding:10px 14px;border-radius:8px;cursor:pointer}
+nav button:hover,.pill:hover{background:#252135;color:white}
+.search{flex:1;min-width:180px;padding:12px;border-radius:8px;border:1px solid #392753;background:#0b0b12;color:white}
+.hero{max-width:1200px;margin:24px auto;padding:30px 22px;border-radius:16px;background:linear-gradient(120deg,#24143c,#11111c 65%,#361c56);border:1px solid #513475}
+.hero h1{font-size:clamp(26px,5vw,44px);margin:0 0 10px}
+.hero p{color:#d0c4e1;max-width:600px;line-height:1.6}
+.hero button{padding:12px 18px;background:var(--purple);border:0;border-radius:8px;color:white;cursor:pointer;font-weight:bold}
+main{max-width:1200px;margin:auto;padding:0 22px 40px}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:28px 0 16px;flex-wrap:wrap}
+.section-title h2{margin:0;font-size:22px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.pill{border:1px solid #342647;background:#15141e}
+.pill.active{background:#7136ad;border-color:#a46bff;color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.game{background:var(--panel);border:1px solid #292536;border-radius:12px;overflow:hidden;transition:.2s}
+.game:hover{transform:translateY(-3px);border-color:#8152bc}
+.cover{height:145px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#291849,#101018);color:#c8a3ff;font-size:18px;text-align:center;padding:10px}
+.cover img{width:100%;height:100%;object-fit:cover}
+.game-info{padding:14px}
+.game-info h3{margin:0 0 8px;font-size:17px}
+.genre{color:#c69aff;font-size:12px;margin-bottom:8px}
+.desc{color:#aaa;font-size:13px;line-height:1.5;min-height:40px}
+.view{display:block;text-align:center;text-decoration:none;color:white;background:#7435b4;padding:10px;border-radius:7px;margin-top:12px}
+.view:hover{background:#9653dd}
+.empty{padding:30px;color:#999;text-align:center;grid-column:1/-1}
+.admin-area{margin-top:40px;border-top:1px solid #292536;padding-top:20px}
+.admin-btn{background:#1b1725;border:1px solid #56347b}
+#adminPanel{display:none;background:#151520;border:1px solid #52357b;border-radius:12px;padding:18px;margin-top:14px}
+#adminPanel input,#adminPanel select,#adminPanel textarea{width:100%;padding:12px;margin:7px 0;background:#0b0b12;border:1px solid #383046;border-radius:7px;color:white}
+#adminPanel textarea{min-height:80px}
+#adminPanel button{background:#873ed0;border:0;border-radius:7px;color:white;padding:11px 16px;cursor:pointer;margin-top:8px}
+#adminPanel h3{color:#c99aff}
+.admin-list{margin-top:15px}
+.admin-item{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#201b2b;padding:10px;border-radius:7px;margin:7px 0}
+.admin-item button{background:#9c3232!important}
+footer{text-align:center;color:#777;padding:30px;border-top:1px solid #211c2b}
+@media(max-width:600px){.top{gap:10px}.logo{width:100%}.search{flex-basis:100%}.hero{margin:15px;padding:22px}main{padding:0 14px 30px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cover{height:115px}.game-info{padding:10px}.game-info h3{font-size:15px}.desc{font-size:12px}}
 </style>
 </head>
 <body>
 
 <header>
- <h1>🎮 LAKI PC GAMES</h1>
- <p>Your PC Gaming Library</p>
+ <div class="top">
+  <div class="logo">🎮 LAKI PC GAMES</div>
+  <nav>
+   <button onclick="showHome()">Home</button>
+   <button onclick="showStore()">Store</button>
+  </nav>
+  <input class="search" id="search" placeholder="Search games..." oninput="renderGames()">
+ </div>
 </header>
 
-<div class="container">
+<section class="hero" id="hero">
+ <h1>YOUR GAMING ZONE</h1>
+ <p>Discover games, explore your favorites, and find your next PC adventure.</p>
+ <button onclick="showStore()">EXPLORE GAMES</button>
+</section>
 
-<input id="search" class="search" placeholder="🔍 Search games..." oninput="renderGames()">
+<main>
+ <div class="section-title">
+  <h2 id="listTitle">Featured Games</h2>
+ </div>
 
-<div class="filters">
- <button onclick="setCategory('All')">All Games</button>
- <button onclick="setCategory('Action')">Action</button>
- <button onclick="setCategory('Adventure')">Adventure</button>
- <button onclick="setCategory('Racing')">Racing</button>
- <button onclick="setCategory('Shooting')">Shooting</button>
- <button onclick="setCategory('Other')">Other</button>
-</div>
+ <div class="filters" id="filters">
+  <button class="pill active" onclick="setCategory('All',this)">All Games</button>
+  <button class="pill" onclick="setCategory('Action',this)">Action</button>
+  <button class="pill" onclick="setCategory('Adventure',this)">Adventure</button>
+  <button class="pill" onclick="setCategory('Racing',this)">Racing</button>
+  <button class="pill" onclick="setCategory('Shooting',this)">Shooting</button>
+  <button class="pill" onclick="setCategory('Other',this)">Other</button>
+ </div>
 
-<div id="games"></div>
+ <div class="grid" id="games"></div>
 
-<button class="admin-btn" onclick="toggleAdmin()" style="margin-top:25px">⚙️ Admin Panel</button>
+ <div class="admin-area">
+  <button class="admin-btn" onclick="toggleAdmin()">🔐 Admin Login</button>
+  <div id="adminPanel">
+   <h3>Admin Game Manager</h3>
+   <p style="color:#999;font-size:13px">Add a game to this browser's library.</p>
+   <input id="gName" placeholder="Game title">
+   <input id="gCover" placeholder="Cover image URL (optional)">
+   <input id="gUrl" placeholder="Game page / download URL">
+   <select id="gCategory">
+    <option>Action</option><option>Adventure</option><option>Racing</option><option>Shooting</option><option>Other</option>
+   </select>
+   <textarea id="gDesc" placeholder="Game description"></textarea>
+   <button onclick="addGame()">➕ Add Game</button>
+   <div class="admin-list" id="adminList"></div>
+  </div>
+ </div>
+</main>
 
-<div id="adminPanel">
- <h2 style="color:#bb75ff">Add New Game</h2>
- <input id="gameName" placeholder="Game name">
- <input id="gameCover" placeholder="Cover image URL (optional)">
- <input id="gameLink" placeholder="Official game page URL">
- <select id="gameCategory">
-  <option>Action</option>
-  <option>Adventure</option>
-  <option>Racing</option>
-  <option>Shooting</option>
-  <option>Other</option>
- </select>
- <textarea id="gameDescription" placeholder="Game description"></textarea>
- <button onclick="addGame()">➕ Add Game</button>
-</div>
-
-</div>
-
-<footer>© 2026 LAKI PC GAMES</footer>
+<footer>© 2026 LAKI PC GAMES · PC Gaming Library</footer>
 
 <script>
-const defaultGames = [
- {
-  id:"gta-vice-city",
-  name:"GTA Vice City",
-  category:"Action",
-  description:"Explore Vice City in this classic open-world action game.",
-  cover:"",
-  url:"https://www.rockstargames.com/"
- },
- {
-  id:"assassins-creed-brotherhood",
-  name:"Assassin's Creed Brotherhood",
-  category:"Adventure",
-  description:"Continue the Assassin story in Renaissance-era Rome.",
-  cover:"",
-  url:"https://www.ubisoft.com/"
- },
- {
-  id:"need-for-speed-most-wanted",
-  name:"Need for Speed Most Wanted",
-  category:"Racing",
-  description:"Race through the streets and compete in intense car races.",
-  cover:"",
-  url:"https://www.ea.com/games/need-for-speed"
- },
- {
-  id:"call-of-duty",
-  name:"Call of Duty",
-  category:"Shooting",
-  description:"Explore the Call of Duty series of action shooters.",
-  cover:"",
-  url:"https://www.callofduty.com/"
- }
+// Public sample game entries (publish edits in index.html for all visitors)
+const defaultGames=[
+ {id:"vice-city",name:"GTA Vice City",category:"Action",description:"Explore Vice City in this classic open-world adventure.",cover:"",url:"https://www.rockstargames.com/"},
+ {id:"ac-brotherhood",name:"Assassin's Creed Brotherhood",category:"Adventure",description:"Continue the Assassin story in Renaissance-era Rome.",cover:"",url:"https://www.ubisoft.com/"},
+ {id:"nfs-most-wanted",name:"Need for Speed Most Wanted",category:"Racing",description:"Race through the streets in this classic racing game.",cover:"",url:"https://www.ea.com/games/need-for-speed"},
+ {id:"call-of-duty",name:"Call of Duty",category:"Shooting",description:"Explore the Call of Duty franchise.",cover:"",url:"https://www.callofduty.com/"},
+ {id:"far-cry",name:"Far Cry",category:"Action",description:"Explore open worlds and action adventures.",cover:"",url:"https://www.ubisoft.com/"}
 ];
 
-let addedGames = [];
-try {
- addedGames = JSON.parse(localStorage.getItem("laki_added_games") || "[]");
-} catch(e) {
- addedGames = [];
-}
+let addedGames=[];
+try{addedGames=JSON.parse(localStorage.getItem("laki_games_store")||"[]")}catch(e){addedGames=[]}
+let currentCategory="All";
+let homeMode=true;
 
-let currentCategory = "All";
-
-function allGames(){
- return [...defaultGames,...addedGames];
-}
-
-function setCategory(category){
- currentCategory=category;
- renderGames();
-}
+function allGames(){return [...defaultGames,...addedGames]}
+function showHome(){homeMode=true;document.getElementById("hero").style.display="block";document.getElementById("listTitle").textContent="Featured Games";renderGames()}
+function showStore(){homeMode=false;document.getElementById("hero").style.display="none";document.getElementById("listTitle").textContent="Games Store";renderGames()}
+function setCategory(c,btn){currentCategory=c;document.querySelectorAll(".pill").forEach(b=>b.classList.remove("active"));if(btn)btn.classList.add("active");renderGames()}
 
 function renderGames(){
- const list=document.getElementById("games");
- const searchText=document.getElementById("search").value.toLowerCase();
-
- const filtered=allGames().filter(game=>{
-  const matchCategory=currentCategory==="All"||game.category===currentCategory;
-  const matchSearch=game.name.toLowerCase().includes(searchText);
-  return matchCategory&&matchSearch;
- });
-
- list.innerHTML="";
-
- if(filtered.length===0){
-  list.innerHTML='<div class="empty">No games found 🎮</div>';
-  return;
- }
-
- filtered.forEach(game=>{
-  const card=document.createElement("div");
-  card.className="card";
-
-  const cover=document.createElement("div");
-  cover.className="cover";
-
-  if(game.cover){
-   const img=document.createElement("img");
-   img.src=game.cover;
-   img.alt=game.name;
-   img.style.cssText="width:100%;height:150px;object-fit:cover";
-   img.onerror=()=>{cover.textContent="🎮 "+game.name};
-   cover.appendChild(img);
-  } else {
-   cover.textContent="🎮 "+game.name;
-  }
-
-  const body=document.createElement("div");
-  body.className="card-body";
-
-  const title=document.createElement("h3");
-  title.textContent=game.name;
-
-  const tag=document.createElement("div");
-  tag.className="tag";
-  tag.textContent=game.category;
-
-  const desc=document.createElement("p");
-  desc.textContent=game.description;
-
-  body.append(title,tag,desc);
-
-  const link=document.createElement("a");
-  link.className="download";
-  link.textContent="View Game";
-  link.href=game.url||"#";
-  link.target="_blank";
-  link.rel="noopener noreferrer";
-
-  body.appendChild(link);
-  card.append(cover,body);
-  list.appendChild(card);
+ const q=document.getElementById("search").value.toLowerCase().trim();
+ let list=allGames().filter(g=>(currentCategory==="All"||g.category===currentCategory)&&g.name.toLowerCase().includes(q));
+ if(homeMode && !q && currentCategory==="All")list=list.slice(0,5);
+ const box=document.getElementById("games");box.innerHTML="";
+ if(!list.length){box.innerHTML='<div class="empty">No games found.</div>';return}
+ list.forEach(g=>{
+  const card=document.createElement("article");card.className="game";
+  const cover=document.createElement("div");cover.className="cover";
+  if(g.cover){const img=document.createElement("img");img.src=g.cover;img.alt=g.name;img.onerror=()=>{cover.textContent="🎮 "+g.name};cover.appendChild(img)}
+  else cover.textContent="🎮 "+g.name;
+  const info=document.createElement("div");info.className="game-info";
+  const h=document.createElement("h3");h.textContent=g.name;
+  const genre=document.createElement("div");genre.className="genre";genre.textContent=g.category;
+  const desc=document.createElement("div");desc.className="desc";desc.textContent=g.description;
+  const a=document.createElement("a");a.className="view";a.textContent="View Game";a.href=g.url||"#";a.target="_blank";a.rel="noopener noreferrer";
+  info.append(h,genre,desc,a);card.append(cover,info);box.appendChild(card);
  });
 }
 
 function toggleAdmin(){
  const panel=document.getElementById("adminPanel");
- panel.style.display=panel.style.display==="block"?"none":"block";
+ if(panel.style.display==="block"){panel.style.display="none";return}
+ const password=prompt("Admin password:");
+ if(password==="Laki123"){panel.style.display="block";renderAdminList()}
+ else if(password!==null){alert("Incorrect password")}
 }
-
 function addGame(){
- const name=document.getElementById("gameName").value.trim();
- const cover=document.getElementById("gameCover").value.trim();
- const url=document.getElementById("gameLink").value.trim();
- const category=document.getElementById("gameCategory").value;
- const description=document.getElementById("gameDescription").value.trim();
-
- if(!name||!description||!url){
-  alert("Please fill in the game name, description and official link.");
-  return;
- }
-
- const game={
-  id:"game-"+Date.now(),
-  name,cover,url,category,description
- };
-
- addedGames.push(game);
- localStorage.setItem("laki_added_games",JSON.stringify(addedGames));
-
- document.getElementById("gameName").value="";
- document.getElementById("gameCover").value="";
- document.getElementById("gameLink").value="";
- document.getElementById("gameDescription").value="";
-
- renderGames();
- alert("Game added! 🎮");
+ const name=document.getElementById("gName").value.trim();
+ const cover=document.getElementById("gCover").value.trim();
+ const url=document.getElementById("gUrl").value.trim();
+ const category=document.getElementById("gCategory").value;
+ const description=document.getElementById("gDesc").value.trim();
+ if(!name||!url||!description){alert("Enter game title, description and link.");return}
+ addedGames.push({id:"user-"+Date.now(),name,cover,url,category,description});
+ localStorage.setItem("laki_games_store",JSON.stringify(addedGames));
+ ["gName","gCover","gUrl","gDesc"].forEach(id=>document.getElementById(id).value="");
+ renderGames();renderAdminList();alert("Game added in this browser!");
 }
-
+function renderAdminList(){
+ const box=document.getElementById("adminList");box.innerHTML="<h4>Your added games</h4>";
+ addedGames.forEach((g,i)=>{
+  const row=document.createElement("div");row.className="admin-item";
+  const label=document.createElement("span");label.textContent=g.name;
+  const del=document.createElement("button");del.textContent="Delete";
+  del.onclick=()=>{if(confirm("Delete "+g.name+"?")){addedGames.splice(i,1);localStorage.setItem("laki_games_store",JSON.stringify(addedGames));renderGames();renderAdminList()}};
+  row.append(label,del);box.append(row);
+ });
+}
 renderGames();
 </script>
 </body>
